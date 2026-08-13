@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade Prática - Empreendedorismo e Inovação | UniFatecie</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #0B192C;
+            --primary-blue: #1E3E62;
+            --accent-orange: #FF6500;
+            --accent-orange-hover: #E05300;
+            --bg-light: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Header / Hero Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+            color: white;
+            padding: 3.5rem 1.5rem 4.5rem;
+            text-align: center;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-badge {
+            background: rgba(255, 101, 0, 0.2);
+            color: #FFAA66;
+            border: 1px solid var(--accent-orange);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        header p.subtitle {
+            font-size: 1.1rem;
+            color: #94A3B8;
+            max-width: 750px;
+            margin: 0 auto 2rem;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            max-width: 850px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .info-item i {
+            color: var(--accent-orange);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1100px;
+            margin: -2.5rem auto 3rem;
+            padding: 0 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 101, 0, 0.1);
+            color: var(--accent-orange);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Section Styling */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin: 2.5rem 0 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--accent-orange);
+            width: fit-content;
+        }
+
+        .section-title i {
+            color: var(--accent-orange);
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        thead {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        th {
+            padding: 1.2rem 1.5rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #F8FAFC;
+        }
+
+        .tag-atual {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .tag-proposta {
+            background: #DCFCE7;
+            color: #166534;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        /* Case Box */
+        .case-box {
+            background: linear-gradient(135deg, #FFF 0%, #FFF7ED 100%);
+            border-left: 5px solid var(--accent-orange);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-box h4 {
+            color: var(--accent-orange-hover);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CANVAS GRID SECTION */
+        .canvas-container {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+            overflow-x: auto;
+        }
+
+        .canvas-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: auto auto auto;
+            gap: 12px;
+            min-width: 900px;
+        }
+
+        .canvas-header-title {
+            grid-column: span 5;
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 0.8rem;
+            font-weight: 800;
+            font-size: 1.2rem;
+            border-radius: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .canvas-block {
+            background: #F8FAFC;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .canvas-block h5 {
+            color: var(--primary-blue);
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 0.3rem;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .canvas-block ul {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .canvas-block ul li {
+            position: relative;
+            padding-left: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .canvas-block ul li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Specific Grid Spans */
+        .block-parcerias { grid-row: span 2; }
+        .block-atividades { grid-row: span 1; }
+        .block-recursos { grid-row: span 1; }
+        .block-proposta { grid-row: span 2; }
+        .block-relacionamento { grid-row: span 1; }
+        .block-canais { grid-row: span 1; }
+        .block-segmento { grid-row: span 2; }
+        .block-custos { grid-column: span 2; grid-row: span 1; }
+        .block-receitas { grid-column: span 3; grid-row: span 1; }
+
+        /* Benefits Cards Grid */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .benefit-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.8rem;
+            border-top: 4px solid var(--primary-blue);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .benefit-card.org {
+            border-top-color: var(--accent-orange);
+        }
+
+        .benefit-card h4 {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .benefit-list {
+            list-style: none;
+        }
+
+        .benefit-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .benefit-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            color: #94A3B8;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.7rem;
+            }
+            .student-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-badge">Centro Universitário UniFatecie</div>
+        <h1>Empreendedorismo e Inovação</h1>
+        <p class="subtitle">Criando um Negócio de Marmitas Saudáveis para Home Office com o Business Model Canvas</p>
+        
+        <div class="student-info">
+            <div class="info-item"><i class="fa-solid fa-user"></i> <strong>Aluno:</strong> João Henrique Gonsalves Da Silva Ricardo</div>
+            <div class="info-item"><i class="fa-solid fa-id-card"></i> <strong>RA:</strong> 784736</div>
+            <div class="info-item"><i class="fa-solid fa-location-dot"></i> Londrina – PR (2026)</div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Cards de Resumo / Objetivos -->
+        <div class="summary-grid">
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+                <h3>Objetivo da Atividade</h3>
+                <p>Planejar e estruturar um novo empreendimento enxuto do zero utilizando a ferramenta Business Model Canvas para organizar blocos estratégicos, diferenciais e gestão de riscos.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-utensils"></i></div>
+                <h3>O Projeto de Negócio</h3>
+                <p>Marmitaria saudável voltada para o público em home office e trabalhadores da cidade, operando com capital inicial reduzido e foco em vendas digitais.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h3>Diferencial & Estratégia</h3>
+                <p>Adoção do modelo Lean Startup, planos de assinatura flexíveis via WhatsApp e produção sob encomenda (Just in Time) para eliminar desperdícios.</p>
+            </div>
+        </div>
+
+        <!-- Tabela Comparativa -->
+        <h2 class="section-title"><i class="fa-solid fa-table-list"></i> Tabela Resumida da Atividade</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Aspecto Analisado</th>
+                        <th>Situação Atual / Desafios</th>
+                        <th>Situação Proposta (Solução Canvas)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Organização do Negócio</strong></td>
+                        <td><span class="tag-atual">Dúvidas</span> Incertezas sobre como estruturar a operação com pouco dinheiro.</td>
+                        <td><span class="tag-proposta">Canvas</span> Mapeamento visual focando em Proposta de Valor, Clientes e Custos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diferenciação de Mercado</strong></td>
+                        <td><span class="tag-atual">Concorrência</span> Risco de ser "apenas mais uma" marmitaria saudável na cidade.</td>
+                        <td><span class="tag-proposta">Inovação</span> Kit "Home Office Produtivo" e Plano de Assinatura Semanal Flexível.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Gestão de Riscos</strong></td>
+                        <td><span class="tag-atual">Ameaças</span> Desperdício de alimentos, margens corroídas e contaminação.</td>
+                        <td><span class="tag-proposta">Prevenção</span> Produção Just in Time, venda direta no WhatsApp e protocolo Anvisa.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Canal de Vendas</strong></td>
+                        <td><span class="tag-atual">Taxas Altas</span> Dependência exclusiva e onerosa de aplicativos de entrega.</td>
+                        <td><span class="tag-proposta">Direto</span> Apps usados como vitrine e migração para atendimento via WhatsApp.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Visão Empreendedora</strong></td>
+                        <td><span class="tag-atual">Insegurança</span> Falta de clareza sobre como transformar ideia em negócio viável.</td>
+                        <td><span class="tag-proposta">Lean</span> Aprendizado de testes enxutos, disciplina financeira e foco no cliente.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- O Exercício -->
+        <h2 class="section-title"><i class="fa-solid fa-file-pen"></i> O Estudo de Caso</h2>
+        <div class="case-box">
+            <h4>Proposta da Atividade: Marmitaria Saudável para Home Office</h4>
+            <p>Você e dois amigos decidiram montar um pequeno negócio de marmitas caseiras saudáveis para pessoas que trabalham em casa na sua cidade, começando com pouco dinheiro, vendendo por WhatsApp e aplicativos de entrega.</p>
+        </div>
+
+        <!-- Resolução das Perguntas -->
+        <h2 class="section-title"><i class="fa-solid fa-circle-question"></i> Resolução das Questões</h2>
+        <div class="summary-grid">
+            <div class="card" style="grid-column: span 1;">
+                <h3><i class="fa-solid fa-1" style="color: var(--accent-orange);"></i> O que é o Canvas?</h3>
+                <p>O Canvas é uma ferramenta visual de gestão estratégica que permite estruturar, visualizar e testar os componentes centrais de um empreendimento em apenas uma página.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted);"><strong>Por que ajuda?</strong> Facilita a divisão em blocos de todas as áreas do negócio de forma dinâmica, garantindo alinhamento entre os sócios e ajustes rápidos sem burocracia.</p>
+            </div>
+            <div class="card" style="grid-column: span 1;">
+                <h3><i class="fa-solid fa-2" style="color: var(--accent-orange);"></i> As 3 Partes Principais</h3>
+                <ul class="benefit-list" style="margin-top: 0.5rem;">
+                    <li><strong>Proposta de Valor:</strong> Entrega praticidade e economia de tempo no home office, não apenas comida.</li>
+                    <li><strong>Segmento de Clientes:</strong> Foco direto em trabalhadores em home office e profissionais da cidade.</li>
+                    <li><strong>Estrutura de Custos:</strong> Mapeamento rígido de custos fixos e variáveis para manter a margem segura.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Seção do Diagrama Nativo CANVAS -->
+        <h2 class="section-title"><i class="fa-solid fa-border-all"></i> Business Model Canvas do Negócio</h2>
+        <div class="canvas-container">
+            <div class="canvas-grid">
+                <div class="canvas-header-title">
+                    Business Model Canvas | Marmitaria Saudável Home Office
+                </div>
+
+                <!-- Parcerias Chave -->
+                <div class="canvas-block block-parcerias">
+                    <h5><i class="fa-solid fa-handshake"></i> Parcerias-Chave</h5>
+                    <ul>
+                        <li>Fornecedores locais de hortifrúti e insumos frescos.</li>
+                        <li>Entregadores e motoboys terceirizados.</li>
+                        <li>Plataformas de entrega (apps).</li>
+                    </ul>
+                </div>
+
+                <!-- Atividades Chave -->
+                <div class="canvas-block block-atividades">
+                    <h5><i class="fa-solid fa-list-check"></i> Atividades-Chave</h5>
+                    <ul>
+                        <li>Preparo de marmitas saudáveis.</li>
+                        <li>Gestão de pedidos e atendimento.</li>
+                        <li>Controle de qualidade e segurança alimentícia.</li>
+                    </ul>
+                </div>
+
+                <!-- Proposta de Valor -->
+                <div class="canvas-block block-proposta">
+                    <h5><i class="fa-solid fa-gem"></i> Proposta de Valor</h5>
+                    <ul>
+                        <li>Refeições saudáveis, práticas e saborosas.</li>
+                        <li>Praticidade e economia de tempo no home office.</li>
+                        <li>Experiência "Home Office Produtivo".</li>
+                    </ul>
+                </div>
+
+                <!-- Relacionamento -->
+                <div class="canvas-block block-relacionamento">
+                    <h5><i class="fa-solid fa-heart"></i> Relacionamento</h5>
+                    <ul>
+                        <li>Atendimento humanizado via WhatsApp.</li>
+                        <li>Programa de fidelidade e assinaturas.</li>
+                    </ul>
+                </div>
+
+                <!-- Segmento de Clientes -->
+                <div class="canvas-block block-segmento">
+                    <h5><i class="fa-solid fa-users"></i> Segmento de Clientes</h5>
+                    <ul>
+                        <li>Trabalhadores em Home Office.</li>
+                        <li>Profissionais e estudantes que buscam saúde e praticidade na cidade.</li>
+                    </ul>
+                </div>
+
+                <!-- Recursos Chave -->
+                <div class="canvas-block block-recursos">
+                    <h5><i class="fa-solid fa-kitchen-set"></i> Recursos-Chave</h5>
+                    <ul>
+                        <li>Cozinha equipada.</li>
+                        <li>Redes sociais e WhatsApp Business.</li>
+                        <li>Insumos frescos e de qualidade.</li>
+                    </ul>
+                </div>
+
+                <!-- Canais -->
+                <div class="canvas-block block-canais">
+                    <h5><i class="fa-solid fa-truck-fast"></i> Canais</h5>
+                    <ul>
+                        <li>WhatsApp Business.</li>
+                        <li>Apps de entrega (iFood/Rappi).</li>
+                        <li>Instagram institucional.</li>
+                    </ul>
+                </div>
+
+                <!-- Estrutura de Custos -->
+                <div class="canvas-block block-custos">
+                    <h5><i class="fa-solid fa-coins"></i> Estrutura de Custos</h5>
+                    <ul>
+                        <li>Compra de ingredientes e embalagens térmicas.</li>
+                        <li>Contas de consumo (água, gás, energia, internet).</li>
+                        <li>Taxas de entrega e comissões dos aplicativos.</li>
+                    </ul>
+                </div>
+
+                <!-- Fonte de Receitas -->
+                <div class="canvas-block block-receitas">
+                    <h5><i class="fa-solid fa-wallet"></i> Fonte de Receitas</h5>
+                    <ul>
+                        <li>Venda avulsa de marmitas saudáveis.</li>
+                        <li>Planos de assinaturas semanais e mensais.</li>
+                        <li>Venda de bebidas naturais e chás no combo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Riscos e Ideias -->
+        <h2 class="section-title"><i class="fa-solid fa-shield-halved"></i> Riscos Operacionais e Diferenciais</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <h4><i class="fa-solid fa-lightbulb" style="color: var(--accent-orange);"></i> Diferenciais Criativos</h4>
+                <ul class="benefit-list">
+                    <li><strong>Plano de Assinatura Semanal via WhatsApp:</strong> O cliente programa suas refeições no domingo, garantindo receita previsível para o caixa.</li>
+                    <li><strong>Kit Home Office Produtivo:</strong> Envio de sachês de chá e QR Codes com playlists e pausas ativas de trabalho.</li>
+                </ul>
+            </div>
+            <div class="benefit-card org">
+                <h4><i class="fa-solid fa-triangle-exclamation" style="color: #DC2626;"></i> Mitigação de Riscos</h4>
+                <ul class="benefit-list">
+                    <li><strong>Desperdício de Alimentos:</strong> Produção sob encomenda (Just in Time) e cardápio enxuto.</li>
+                    <li><strong>Taxas de Apps:</strong> Usar apps apenas como atração e migrar clientes para o WhatsApp.</li>
+                    <li><strong>Segurança Alimentar:</strong> Rigoroso protocolo Anvisa e embalagens térmicas seladas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Conclusão & Diferencial -->
+        <div class="card" style="background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%); color: white; padding: 2.5rem; margin-bottom: 2rem;">
+            <h3 style="color: var(--accent-orange); font-size: 1.5rem; margin-bottom: 1rem;"><i class="fa-solid fa-graduation-cap"></i> Conclusão e Aprendizado Empreendedor</h3>
+            <p style="margin-bottom: 1rem; color: #E2E8F0;">
+                A realização desta atividade permitiu aplicar os conceitos teóricos de planejamento estratégico, modelagem de negócios e gestão enxuta em um cenário prático do segmento alimentício. Foi possível compreender como a estruturação visual pelo Canvas reduz incertezas e previne falhas operacionais.
+            </p>
+            <p style="color: #E2E8F0;">
+                <strong>Diferencial Técnico:</strong> Paralelamente à faculdade, estou realizando um curso técnico em Desenvolvimento de Sistemas. Meu objetivo é integrar esses conhecimentos com minhas áreas de Logística e Processos Gerenciais, ampliando minha capacidade analítica e desenvolvendo aplicações web para apresentar trabalhos acadêmicos de forma moderna e interativa.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>Centro Universitário UniFatecie</strong> - Empreendedorismo e Inovação</p>
+        <p>Desenvolvido por João Henrique Gonsalves Da Silva Ricardo | RA: 784736</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; color: #64748B;">Londrina - PR (2026)</p>
+    </footer>
+
+</body>
+</html>
